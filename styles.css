@@ -55,14 +55,20 @@ h3{font-size:22px;font-weight:600}
 .card p{margin:0;color:var(--ink2)}
 .more{margin:28px 0 0;font-size:18px}
 
-.how{background:var(--mist);padding:84px 0}
+.work{background:var(--mist);padding:84px 0}
+.gallery{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.gallery figure{margin:0}
+.gallery img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:6px}
+.gallery figcaption{margin-top:10px;font-size:15px;line-height:1.4;color:var(--ink2)}
+
+.how{padding:84px 0}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;counter-reset:step}
 .steps li{counter-increment:step;background:var(--white);border-radius:8px;padding:22px;border:1px solid var(--line)}
 .steps li::before{content:counter(step);display:block;font-family:var(--slab);font-weight:700;font-size:40px;color:var(--timber-deep);line-height:1;margin-bottom:12px}
 .steps h3{color:var(--navy);margin-bottom:6px}
 .steps p{margin:0;color:var(--ink2)}
 
-.areas{padding:72px 0}
+.areas{background:var(--mist);padding:72px 0}
 .areas-in{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:start}
 .areas h2{margin-bottom:12px}
 .areas p{margin:0;color:var(--ink2);font-size:18px}
@@ -98,7 +104,7 @@ textarea{resize:vertical}
   .hero-in,.quote-in,.areas-in{grid-template-columns:1fr}
   .hero-in{padding-top:48px;padding-bottom:56px;gap:32px}
   .hero-pics{height:300px}
-  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards,.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:560px){
@@ -109,7 +115,9 @@ textarea{resize:vertical}
   .hide-sm{display:none}
   .cards,.steps,.row2{grid-template-columns:1fr}
   .row2{gap:0}
-  .services,.how,.quote{padding:60px 0}
+  .services,.work,.how,.quote{padding:60px 0}
+  .gallery{gap:14px}
+  .gallery figcaption{font-size:14px}
   .hero-pics{height:240px}
   .form,.done{padding:20px}
 }

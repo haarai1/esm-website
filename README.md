@@ -12,7 +12,8 @@ Its own Vercel project from this repo, framework "Other", no build command, Root
 - The form posts JSON: `{ name, phone, email, area, service, message, website }`. `website` is a spam trap and is always empty from real visitors.
 
 ## Before launch, Jack to confirm
-- Services and their descriptions, especially "Roofline and exterior" and "Shop and office fit-outs"
+- Services and their descriptions, especially "Roofline and exterior", "Shop and office fit-outs" and the three added from his photos on 28 Nov: "Stairs and balustrades", "Fitted storage", "Decking and fencing"
+- The captions under "Recent work"
 - The towns under "Where we work"
 - The privacy notice wording and how long enquiries are kept
 - Whether to add an email address and Google reviews later
