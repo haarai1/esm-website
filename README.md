@@ -3,6 +3,7 @@
 A one-page website for ESM Home Improvements, built and looked after by Nexus Alba as part of Jack's Max plan. The website belongs to ESM; the Nexus Trade app it sends enquiries to does not (it lives in haarai1/nexus-trade). Plain HTML, CSS and a little JavaScript; no build step. Fonts (Zilla Slab, Public Sans, both SIL Open Font License) and photos are served from this folder, so nothing loads from other sites.
 
 ## Deploying
+Live preview: https://esm-website-roan.vercel.app (until the real web address is connected).
 Its own Vercel project from this repo, framework "Other", no build command, Root Directory left blank. `vercel.json` here sets the security headers.
 
 ## Enquiry form
