@@ -1,7 +1,7 @@
 // ESM Home Improvements: enquiry form.
 // ENQUIRY_ENDPOINT is ESM's own address in Nexus Trade (docs/WEBSITE-FORM.md in haarai1/nexus-trade says where to get
 // it). While it's blank, the form only hands the enquiry to the phone's messages app, as a text to Jack.
-const ENQUIRY_ENDPOINT = '';
+const ENQUIRY_ENDPOINT = 'https://trade.nexusalba.com/api/enquiry/pXqdEkXPQKGLImCt8NaTNw';
 // While Jack isn't using Nexus Trade yet, nobody reads the enquiries there. So keep this true: each enquiry is saved in
 // Nexus Trade and the customer is still asked to text it to Jack. Set it to false on the day Jack starts.
 const TEXT_JACK_TOO = true;
