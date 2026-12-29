@@ -7,8 +7,9 @@ Live preview: https://esm-website-roan.vercel.app (until the real web address is
 Its own Vercel project from this repo, framework "Other", no build command, Root Directory left blank. `vercel.json` here sets the security headers.
 
 ## Enquiry form
-- Until ESM's Nexus Trade account exists, `ENQUIRY_ENDPOINT` in `site.js` is blank, and the form opens the visitor's messages app with the enquiry ready to text to Jack.
-- At launch, set `ENQUIRY_ENDPOINT` to ESM's Nexus Trade enquiry address (task T20), for example `https://trade.nexusalba.com/api/enquiry/<ESM business key>`, and add the site's web address to the allowed-sites list in Nexus Trade (task T20 in haarai1/nexus-trade).
+- `ENQUIRY_ENDPOINT` in `site.js` is ESM's address in Nexus Trade. Blank: the form only opens the visitor's messages app with the enquiry ready to text to Jack.
+- To connect it: step 1 of `docs/WEBSITE-FORM.md` in haarai1/nexus-trade lists this site's web address and gives the address to paste in. List every address the site opens at.
+- `TEXT_JACK_TOO` stays `true` until Jack is using Nexus Trade: enquiries are saved there and the visitor is still asked to text Jack. On the day he starts, set it to `false`. After that, visitors are only offered the text if Nexus Trade can't take the enquiry.
 - The form posts JSON: `{ name, phone, email, area, service, message, website }`. `website` is a spam trap and is always empty from real visitors.
 
 ## Before launch, Jack to confirm

@@ -1,9 +1,10 @@
 // ESM Home Improvements: enquiry form.
-// Until ESM's Nexus Trade account exists, ENQUIRY_ENDPOINT stays blank and the form
-// hands the enquiry to the phone's messages app as a text to Jack instead.
-// At launch, set it to ESM's Nexus Trade enquiry address (task T20), for example
-// 'https://trade.nexusalba.com/api/enquiry/<ESM business key>'.
+// ENQUIRY_ENDPOINT is ESM's own address in Nexus Trade (docs/WEBSITE-FORM.md in haarai1/nexus-trade says where to get
+// it). While it's blank, the form only hands the enquiry to the phone's messages app, as a text to Jack.
 const ENQUIRY_ENDPOINT = '';
+// While Jack isn't using Nexus Trade yet, nobody reads the enquiries there. So keep this true: each enquiry is saved in
+// Nexus Trade and the customer is still asked to text it to Jack. Set it to false on the day Jack starts.
+const TEXT_JACK_TOO = true;
 const JACK_SMS = '+447475800058';
 
 const form = document.getElementById('enquiry');
@@ -41,9 +42,18 @@ form.addEventListener('submit', async (e) => {
 
   const payload = { name: data.name, phone: data.phone, email: data.email, area: data.area, service: data.service, message: data.message, website: '' };
 
-  if (!ENQUIRY_ENDPOINT) {
-    const body = `New enquiry from the website\n${payload.name}, ${payload.phone}${payload.email ? ', ' + payload.email : ''}\n${payload.area}\n${payload.service}: ${payload.message}`;
-    smsLink.href = `sms:${JACK_SMS}?&body=${encodeURIComponent(body)}`;
+  const body = `New enquiry from the website\n${payload.name}, ${payload.phone}${payload.email ? ', ' + payload.email : ''}\n${payload.area}\n${payload.service}: ${payload.message}`;
+  smsLink.href = `sms:${JACK_SMS}?&body=${encodeURIComponent(body)}`;
+
+  const send = () => fetch(ENQUIRY_ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+    keepalive: true, // still goes if the customer moves on to their messages app
+  });
+
+  if (!ENQUIRY_ENDPOINT || TEXT_JACK_TOO) {
+    if (ENQUIRY_ENDPOINT) send().catch(() => {}); // the text to Jack is what counts for now
     show(textBox);
     return;
   }
@@ -52,12 +62,16 @@ form.addEventListener('submit', async (e) => {
   button.disabled = true;
   button.textContent = 'Sending…';
   try {
-    const res = await fetch(ENQUIRY_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-    if (!res.ok) throw new Error(String(res.status));
-    show(done);
+    const res = await send();
+    if (res.ok) { show(done); return; }
+    const answer = await res.json().catch(() => ({}));
+    // Something the customer can put right: tell them what. Anything else: offer the text instead, so it isn't lost.
+    if (answer.status === 'invalid' && answer.message) showError(answer.message);
+    else show(textBox);
   } catch {
+    show(textBox);
+  } finally {
     button.disabled = false;
     button.textContent = 'Send enquiry';
-    showError("Sorry, that didn't send. Please try again, or call or text 07475 800058.");
   }
 });

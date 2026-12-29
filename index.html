@@ -132,19 +132,19 @@
       </div>
       <form class="form" id="enquiry" novalidate>
         <div class="row2">
-          <p><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></p>
-          <p><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></p>
+          <p><label for="f-name">Your name</label><input id="f-name" name="name" maxlength="200" autocomplete="name" required></p>
+          <p><label for="f-phone">Phone</label><input id="f-phone" name="phone" maxlength="200" type="tel" autocomplete="tel" required></p>
         </div>
         <div class="row2">
-          <p><label for="f-email">Email <span class="opt">(optional)</span></label><input id="f-email" name="email" type="email" autocomplete="email"></p>
-          <p><label for="f-area">Town or postcode</label><input id="f-area" name="area" autocomplete="postal-code" required></p>
+          <p><label for="f-email">Email <span class="opt">(optional)</span></label><input id="f-email" name="email" maxlength="200" type="email" autocomplete="email"></p>
+          <p><label for="f-area">Town or postcode</label><input id="f-area" name="area" maxlength="300" autocomplete="postal-code" required></p>
         </div>
         <p><label for="f-service">What's the job?</label>
           <select id="f-service" name="service" required>
             <option value="">Choose one</option>
             <option>Internal doors</option><option>Flooring</option><option>Media wall</option><option>Bathroom</option><option>Roofline and exterior</option><option>Shop or office fit-out</option><option>Something else</option>
           </select></p>
-        <p><label for="f-msg">Tell us about it</label><textarea id="f-msg" name="message" rows="5" required placeholder="For example: 6 internal doors, hallway and bedrooms, oak finish."></textarea></p>
+        <p><label for="f-msg">Tell us about it</label><textarea id="f-msg" name="message" maxlength="5000" rows="5" required placeholder="For example: 6 internal doors, hallway and bedrooms, oak finish."></textarea></p>
         <p class="trap" aria-hidden="true"><label for="f-website">Leave this empty</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></p>
         <p class="small">We'll only use your details to reply about your job. <a href="privacy.html">Privacy notice</a></p>
         <p class="err" id="f-err" role="alert" hidden></p>
