@@ -5,6 +5,10 @@ const ENQUIRY_ENDPOINT = 'https://trade.nexusalba.com/api/enquiry/pXqdEkXPQKGLIm
 // While Jack isn't using Nexus Trade yet, nobody reads the enquiries there. So keep this true: each enquiry is saved in
 // Nexus Trade and the customer is still asked to text it to Jack. Set it to false on the day Jack starts.
 const TEXT_JACK_TOO = true;
+// Nexus Alba's test link: the website's address with ?test on the end. The form then sends only to Nexus Alba's own test
+// account, never to ESM's, and never offers the text to Jack. Real visitors' enquiries never go to the test account.
+const TEST_ENDPOINT = '';
+const TESTING = new URLSearchParams(location.search).has('test');
 const JACK_SMS = '+447475800058';
 
 const form = document.getElementById('enquiry');
@@ -12,6 +16,13 @@ const err = document.getElementById('f-err');
 const done = document.getElementById('f-done');
 const textBox = document.getElementById('f-text');
 const smsLink = document.getElementById('f-sms');
+
+if (TESTING) {
+  const note = document.createElement('p');
+  note.id = 'f-test';
+  note.innerHTML = '<strong>Test form.</strong> This goes to the Nexus Alba test account, not to ESM. For a real enquiry, <a href="/#quote">use the normal form</a>.';
+  form.prepend(note);
+}
 
 function showError(msg, field) {
   err.textContent = msg;
@@ -45,14 +56,16 @@ form.addEventListener('submit', async (e) => {
   const body = `New enquiry from the website\n${payload.name}, ${payload.phone}${payload.email ? ', ' + payload.email : ''}\n${payload.area}\n${payload.service}: ${payload.message}`;
   smsLink.href = `sms:${JACK_SMS}?&body=${encodeURIComponent(body)}`;
 
-  const send = () => fetch(ENQUIRY_ENDPOINT, {
+  const send = () => fetch(TESTING ? TEST_ENDPOINT : ENQUIRY_ENDPOINT, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
     keepalive: true, // still goes if the customer moves on to their messages app
   });
 
-  if (!ENQUIRY_ENDPOINT || TEXT_JACK_TOO) {
+  if (TESTING && !TEST_ENDPOINT) return showError("The test form isn't set up yet, so nothing was sent.");
+
+  if (!TESTING && (!ENQUIRY_ENDPOINT || TEXT_JACK_TOO)) {
     if (ENQUIRY_ENDPOINT) send().catch(() => {}); // the text to Jack is what counts for now
     show(textBox);
     return;
@@ -67,9 +80,11 @@ form.addEventListener('submit', async (e) => {
     const answer = await res.json().catch(() => ({}));
     // Something the customer can put right: tell them what. Anything else: offer the text instead, so it isn't lost.
     if (answer.status === 'invalid' && answer.message) showError(answer.message);
+    else if (TESTING) showError(`Test not sent. ${answer.message || ''}`);
     else show(textBox);
   } catch {
-    show(textBox);
+    if (TESTING) showError("Test not sent: couldn't reach Nexus Trade.");
+    else show(textBox);
   } finally {
     button.disabled = false;
     button.textContent = 'Send enquiry';

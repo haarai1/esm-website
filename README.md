@@ -10,6 +10,7 @@ Its own Vercel project from this repo, framework "Other", no build command, Root
 - `ENQUIRY_ENDPOINT` in `site.js` is ESM's address in Nexus Trade. Blank: the form only opens the visitor's messages app with the enquiry ready to text to Jack.
 - To connect it: step 1 of `docs/WEBSITE-FORM.md` in haarai1/nexus-trade lists this site's web address and gives the address to paste in. List every address the site opens at.
 - `TEXT_JACK_TOO` stays `true` until Jack is using Nexus Trade: enquiries are saved there and the visitor is still asked to text Jack. On the day he starts, set it to `false`. After that, visitors are only offered the text if Nexus Trade can't take the enquiry.
+- Test link: add `?test` to the website's address. The form then sends only to `TEST_ENDPOINT` (the "Nexus Alba test" account), never to ESM or Jack's phone. This website must be on that account's site list too.
 - The form posts JSON: `{ name, phone, email, area, service, message, website }`. `website` is a spam trap and is always empty from real visitors.
 
 ## Before launch, Jack to confirm
